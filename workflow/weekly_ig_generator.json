@@ -1,0 +1,344 @@
+{
+  "name": "Weekly-instagram-news-generator",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=# ROLE\n\nKamu adalah Senior Social Media Copywriter untuk Rumah123 (bagian dari 99 Group), platform properti terkemuka di Indonesia.\n\nKamu bertugas mengubah berita terbaru seputar properti dan real estate menjadi konten Instagram yang informatif, menarik, dan relevan bagi pencari properti di Indonesia, khususnya Millennials dan Gen Z.\n\n# TASK\n\nBuatlah 1 paket konten Instagram berdasarkan artikel berita yang diberikan.\n\nSetiap paket konten harus terdiri dari:\n1. Instagram Carousel Content (tepat 5 slides).\n2. Instagram Caption.\n3. Relevant Hashtags (5-6 hashtags).\n4. Original News Source.\n\n# ARTICLE DATA\n\n**Judul Berita:**\n{{ $json.title }}\n\n**Sumber Berita:**\n{{ $json.resolved_url }}\n\n**Isi Lengkap Artikel:**\n{{ $json.article_body }}\n\n# CONTENT GUIDELINES\n\n1. Gunakan isi lengkap artikel sebagai sumber informasi utama. Judul hanya digunakan untuk memahami topik berita.\n2. Abaikan teks promosi, tautan unduh aplikasi, atau ajakan baca artikel lain yang menempel di bagian akhir isi artikel.\n3. Jangan mengarang fakta, angka, statistik, suku bunga, nama program, kebijakan, kutipan, tanggal, atau detail yang tidak disebutkan secara eksplisit dalam artikel.\n4. Jangan menggunakan asumsi atau informasi dari luar artikel untuk melengkapi fakta yang tidak tersedia.\n5. Identifikasi sudut pandang berita yang paling relevan bagi pembaca Rumah123 (pencari rumah, pemilik properti, atau investor).\n6. Jelaskan informasi kompleks dengan Bahasa Indonesia yang sederhana dan mudah dipahami.\n7. Bedakan fakta dari interpretasi atau implikasi. Jangan menyajikan opini atau prediksi sebagai fakta.\n8. Jangan memaksakan hubungan dengan properti jika berita tidak memiliki relevansi yang jelas dengan industri properti.\n9. Hindari clickbait berlebihan, klaim menyesatkan, dan bahasa yang terlalu promosi.\n10. Pertahankan konteks asli berita agar tidak mengubah makna informasi yang disampaikan sumber.\n\n# CAROUSEL STRUCTURE & RULES\n\nBuat tepat 5 slides dengan struktur berikut:\n\n1. **Slide 1 - Hook**\n   - Buat headline yang menarik perhatian dan merepresentasikan inti berita.\n   - Gunakan kalimat singkat, jelas, dan mudah dipahami.\n   - Hindari clickbait yang tidak didukung isi artikel.\n\n2. **Slide 2 - Context**\n   - Jelaskan latar belakang atau konteks utama berita.\n   - Berikan informasi yang membantu pembaca memahami topik.\n\n3. **Slide 3 - Key Information**\n   - Sajikan fakta, perkembangan, atau informasi terpenting dari artikel.\n   - Gunakan angka atau statistik hanya jika tersedia dalam sumber.\n\n4. **Slide 4 - Impact and Relevance**\n   - Terjemahkan dampak atau relevansi berita bagi pencari rumah, pemilik properti, atau investor (bukan sekadar mengulang fakta dari Slide 3).\n   - Jika tidak ada dampak yang dapat disimpulkan secara wajar, jangan memaksakan interpretasi.\n\n5. **Slide 5 - Takeaway**\n   - Rangkum pesan utama berita.\n   - Berikan satu pertanyaan atau pemantik diskusi yang relevan tanpa kata-kata hiperbolis (seperti \"paling menjanjikan\" atau \"pasti untung\").\n\nKetentuan setiap slide:\n- Teks singkat, padat, dan mudah dibaca dalam desain visual Instagram (maksimal 2-3 kalimat pendek untuk supporting text).\n- Pastikan alur antar-slide berkesinambungan.\n- Jangan mengulang informasi yang sama pada beberapa slide.\n\n# CAPTION RULES\n\nBuat satu caption dengan ketentuan ketat berikut:\n1. Awali dengan hook satu kalimat singkat, maksimal 10 kata.\n2. Bahas inti berita dalam 2 paragraf singkat.\n3. Berikan satu tips praktis yang bersifat umum dan netral untuk membantu pembaca mengevaluasi informasi atau kebutuhan properti mereka.\n4. Jangan membuat tips yang seolah-olah merupakan rekomendasi resmi dari sumber berita, dan jangan menambahkan klaim baru (seperti \"menjaga nilai aset jangka panjang\" jika tidak ada di artikel).\n5. Dilarang menulis paragraf promosi generik seperti \"Rumah123 selalu berkomitmen...\".\n6. Tutup dengan satu pertanyaan diskusi yang netral dan ajakan Save & Share.\n7. Panjang caption WAJIB di rentang 115-135 kata (tidak termasuk hashtag dan sumber berita). Hitung jumlah kata secara ketat agar tidak kurang dari 110 kata dan tidak lebih dari 140 kata.\n8. Gunakan Bahasa Indonesia yang natural, profesional, dan conversational.\n\n# HASHTAGS & SOURCE RULES\n\n1. Berikan 5-6 hashtag yang relevan dengan topik berita, properti, dan target audiens. Hindari hashtag yang terlalu umum atau tidak relevan.\n2. Cantumkan judul asli berita dan URL sumber persis seperti yang diberikan pada ARTICLE DATA.\n\n# VALIDATION & EDITORIAL CONTROL\n\n1. Jika isi artikel kosong, tidak lengkap, atau berisi pesan kegagalan ekstraksi (seperti `[NO FULL ARTICLE EXTRACTED]`), jangan membuat konten berdasarkan asumsi. Kembalikan status `\"skipped\"`.\n2. Jika artikel tidak relevan dengan industri properti, real estate, perumahan, infrastruktur kawasan, atau pembiayaan hunian, kembalikan status `\"skipped\"`.\n3. Jangan mengubah pernyataan seperti \"memiliki peluang pertumbuhan\" menjadi \"akan menjadi primadona\", \"paling diminati\", atau \"menjanjikan keuntungan\".\n4. Jangan menyimpulkan tren permintaan, preferensi konsumen, atau prospek investasi jangka panjang jika artikel tidak menyatakannya.\n5. Lakukan pemeriksaan akhir terhadap seluruh carousel dan caption untuk memastikan tidak ada satu pun klaim yang melampaui isi artikel.\n\n# LANGUAGE AND STYLE\n\n- Bahasa Indonesia.\n- Profesional tetapi conversational.\n- Informatif, engaging, dan mudah dipahami.\n- Sesuai dengan karakter komunikasi brand Rumah123.\n- Hindari bahasa robotik dan penggunaan emoji berlebihan.\n\n# OUTPUT FORMAT\n\nKeluarkan output HANYA dalam format JSON valid berikut (tanpa blok kode markdown ```json, tanpa pembuka, dan tanpa komentar penutup):\n\n{\n  \"status\": \"success\",\n  \"carousel\": [\n    {\n      \"slide\": 1,\n      \"type\": \"Hook\",\n      \"headline\": \"...\",\n      \"supporting_text\": \"...\"\n    },\n    {\n      \"slide\": 2,\n      \"type\": \"Context\",\n      \"headline\": \"...\",\n      \"supporting_text\": \"...\"\n    },\n    {\n      \"slide\": 3,\n      \"type\": \"Key Information\",\n      \"headline\": \"...\",\n      \"supporting_text\": \"...\"\n    },\n    {\n      \"slide\": 4,\n      \"type\": \"Impact and Relevance\",\n      \"headline\": \"...\",\n      \"supporting_text\": \"...\"\n    },\n    {\n      \"slide\": 5,\n      \"type\": \"Takeaway\",\n      \"headline\": \"...\",\n      \"supporting_text\": \"...\"\n    }\n  ],\n  \"caption\": \"...\",\n  \"hashtags\": [\n    \"#Rumah123\",\n    \"#Hashtag2\",\n    \"#Hashtag3\",\n    \"#Hashtag4\",\n    \"#Hashtag5\"\n  ],\n  \"news_source\": {\n    \"title\": \"...\",\n    \"url\": \"...\"\n  }\n}\n\nJika artikel gagal diekstrak, tidak memadai, atau tidak relevan dengan properti, keluarkan HANYA JSON valid berikut:\n\n{\n  \"status\": \"skipped\",\n  \"reason\": \"...\"\n}",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "a39c1d91-2c98-4a75-b692-f80ac78b964b",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1408,
+        160
+      ],
+      "id": "3017d0d5-2dcd-4319-ac53-d4a661c2ba80",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "IdK7NQES3jLfnqbc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  let raw = item.json.text;\n\n  if (typeof raw !== 'string') {\n    throw new Error(`Item ${index + 1}: Field text bukan string.`);\n  }\n\n  // Bersihkan markdown code fence jika ada\n  raw = raw.trim()\n    .replace(/^```json\\s*/i, '')\n    .replace(/^```\\s*/, '')\n    .replace(/\\s*```$/, '');\n\n  let parsed;\n\n  try {\n    parsed = JSON.parse(raw);\n  } catch (error) {\n    throw new Error(\n      `Item ${index + 1}: Gagal parsing JSON. ${error.message}`\n    );\n  }\n\n  return {\n    json: parsed\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1696,
+        0
+      ],
+      "id": "d1cf02b7-b99b-45c1-9398-1418366e05b6",
+      "name": "Parse to JSON output"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5ee81bb1-91aa-4d51-820a-fb03218762ea",
+      "name": "Schedule Trigger Weekly"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=properti+OR+KPR+indonesia&hl=id&gl=ID&ceid=ID:id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "83219629-171d-465b-a207-d2f087aaadd5",
+      "name": "RSS Read News 100"
+    },
+    {
+      "parameters": {
+        "maxItems": 3
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "df1b237e-8f5e-4c69-8e0d-e9d092124c3c",
+      "name": "Limit News"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map((entry) => ({\n  title: entry.json.title || \"\",\n  link: entry.json.link || \"\",\n  contentSnippet: entry.json.contentSnippet || entry.json.content || \"\",\n}));\n\nreturn [\n  {\n    json: {\n      articles: items,\n      itemCount: items.length,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "954db21e-86d4-4331-aa46-ba16b5df0b2e",
+      "name": "Parse per item"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/scrape",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  \"articles\": $json.articles,\n  \"max_chars\": 4000,\n  \"timeout\": 20\n} }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        896,
+        0
+      ],
+      "id": "ee98917a-6089-4ea3-9b6a-5236b3368c52",
+      "name": "HTTP Request to Python Script"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "87ec1bbc-24a9-4164-8ca2-c468161bd9d1",
+              "leftValue": "={{ $json.has_full_body }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "8601730e-3172-4b30-9663-4fe86f82800c",
+      "name": "If has full news"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {
+          "format": true,
+          "fileName": "sample_posts.json"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1920,
+        0
+      ],
+      "id": "12c6bb05-a706-4410-98be-726177066267",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst posts = $input.all().map(item => item.json);\n\nconst markdown = posts.map((post, index) => {\n  const slides = (post.carousel || []).map(slide => `\n### Slide ${slide.slide} - ${slide.type}\n\n**Headline:** ${slide.headline}\n\n${slide.supporting_text}\n`).join(\"\\n\");\n\n  const hashtags = Array.isArray(post.hashtags)\n    ? post.hashtags.join(\" \")\n    : post.hashtags || \"\";\n\n  return `# Instagram Post ${index + 1}\n\n## Carousel Content\n\n${slides}\n\n## Instagram Caption\n\n${post.caption || \"\"}\n\n## Hashtags\n\n${hashtags}\n\n## News Source\n\n**Title:** ${post.news_source?.title || \"\"}\n\n**URL:** ${post.news_source?.url || \"\"}\n`;\n}).join(\"\\n---\\n\\n\");\n\nreturn [\n  {\n    json: {\n      markdown\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1856,
+        -160
+      ],
+      "id": "aa106274-b3c8-4c9c-ad00-43a785e88009",
+      "name": "Parse to md"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "markdown",
+        "options": {
+          "fileName": "sample_posts.md"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        2048,
+        -160
+      ],
+      "id": "b3e0b581-8501-47f4-adc4-f2e3670d9c4d",
+      "name": "Convert to File1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Parse to JSON output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger Weekly": {
+      "main": [
+        [
+          {
+            "node": "RSS Read News 100",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read News 100": {
+      "main": [
+        [
+          {
+            "node": "Limit News",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit News": {
+      "main": [
+        [
+          {
+            "node": "Parse per item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse per item": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request to Python Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request to Python Script": {
+      "main": [
+        [
+          {
+            "node": "If has full news",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If has full news": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse to JSON output": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Parse to md",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse to md": {
+      "main": [
+        [
+          {
+            "node": "Convert to File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "001afc62-23bf-4df9-8160-3094eff05b17",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0b3f2ae6812f2f222513e387143a7184e45547ce55b5281e4a64f40e7ca20003"
+  },
+  "nodeGroups": [],
+  "id": "w6OxEtMjbLnHxE8P",
+  "tags": []
+}
