@@ -164,8 +164,10 @@ The generated response is returned as text and needs to be converted into struct
 
 Current limitations:
 - Article extraction depends on publisher accessibility.
-- Generated content requires human review before publication.
+- Generated content requires human review before publication for it futher designs.
 - The workflow generates text content only and does not automatically publish to Instagram.
+- Some websites have strict rules against AI crawling and scraping their content, so the system performs a double-check to make sure it doesn't violate their policies or get blocked.
+- The system still relies on local instances of n8n and FastAPI, meaning the entire workflow must be run locally as we have not migrated to cloud APIs yet.
 
 Potential improvements:
 - Duplicate article detection.
